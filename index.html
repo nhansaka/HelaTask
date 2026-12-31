@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>HelaTask</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+         <header>
+            <h1>HelaTask</h1>
+            <p class="description">All your tasks in one place.</p>
+        </header>
+
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <div class="stat-card">
+                <span>pending</span>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>completed</span>
+                <h2 id="completedCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>total</span>
+                <h2 id="totalCount">0</h2>
+            </div>      
+        </div>
+
+        <!-- Add Task Section -->
+            <form id="taskForm" class="task-form">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter a new task" required
+            >
+
+            <div class="form-row">
+                <select id="categorySelect" required>
+                    <option value="" disabled selected>Select category</option>
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="others">Others</option>
+                </select>
+
+                <select id="prioritySelect" required>
+                    <option value="" disabled selected>Select priority</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <button type="submit" id="addBtn">Add Task</button>
+            </div>
+        </form>
+
+        <!-- Task List Section -->
+         ul id="taskList" class="task-list">
+            <!-- Tasks will be dynamically added here -->
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
