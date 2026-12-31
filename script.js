@@ -1,4 +1,4 @@
-// 1. HTML Elements ටික අල්ලගන්නවා
+// 1. Get HTML elements
 const taskForm = document.getElementById('taskForm');
 const taskInput = document.getElementById('taskInput');
 const categorySelect = document.getElementById('categorySelect');
@@ -9,20 +9,24 @@ const pendingCountEl = document.getElementById('pendingCount');
 const completedCountEl = document.getElementById('completedCount');
 const totalCountEl = document.getElementById('totalCount');
 
-// 2. LocalStorage එකෙන් පරණ tasks ගන්නවා (නැත්නම් හිස් array එකක්)
+// 2. Load tasks from LocalStorage (or start with an empty list)
 let tasks = JSON.parse(localStorage.getItem('helaTasks')) || [];
 
-// 3. Tasks ටික LocalStorage එකේ save කරනවා
+// 3. Save tasks to LocalStorage
 function saveTasks() {
   localStorage.setItem('helaTasks', JSON.stringify(tasks));
 }
 
-// 4. Tasks සහ Dashboard numbers update කරන function එක
+// 4. Show tasks and update dashboard numbers
 function renderTasks() {
   taskList.innerHTML = '';
 
   let pending = 0;
   let completed = 0;
+
+  if (tasks.length === 0) {
+    taskList.innerHTML = '<li class="empty-state">No tasks yet. Add one above!</li>';
+  }
 
   tasks.forEach((task) => {
     if (task.completed) {
@@ -32,37 +36,46 @@ function renderTasks() {
     }
 
     const li = document.createElement('li');
-    li.className = `task-item ${task.completed ? 'completed' : ''}`;
+    li.className = task.completed ? 'task-item completed' : 'task-item';
 
     li.innerHTML = `
       <div class="task-info">
-        <span class="task-title">${task.title}</span>
-        <span class="task-meta">${task.category} • ${task.priority}</span>
+        <span class="task-title"></span>
+        <span class="task-meta">
+          <span>${task.category}</span> •
+          <span class="priority-badge priority-${task.priority}">${task.priority}</span>
+        </span>
       </div>
       <div class="task-actions">
-        <button type="button" onclick="toggleTask(${task.id})">
+        <button class="btn-done ${task.completed ? 'btn-undo' : ''}" onclick="toggleTask(${task.id})">
           ${task.completed ? 'Undo' : 'Done'}
         </button>
-        <button type="button" onclick="deleteTask(${task.id})">Delete</button>
+        <button class="btn-delete" onclick="deleteTask(${task.id})">Delete</button>
       </div>
     `;
+
+    // Safely insert the task title as plain text
+    li.querySelector('.task-title').textContent = task.title;
 
     taskList.appendChild(li);
   });
 
-  // Dashboard counts update කරනවා
+  // Update dashboard counts
   pendingCountEl.textContent = pending;
   completedCountEl.textContent = completed;
   totalCountEl.textContent = tasks.length;
 }
 
-// 5. අලුත් Task එකක් Add කිරීම
+// 5. Add a new task
 taskForm.addEventListener('submit', function (e) {
   e.preventDefault();
 
+  const title = taskInput.value.trim();
+  if (!title) return;
+
   const newTask = {
     id: Date.now(),
-    title: taskInput.value.trim(),
+    title: title,
     category: categorySelect.value,
     priority: prioritySelect.value,
     completed: false
@@ -75,21 +88,23 @@ taskForm.addEventListener('submit', function (e) {
   taskForm.reset();
 });
 
-// 6. Task එක Done / Undo කිරීම
+// 6. Mark task as Done or Undo
 function toggleTask(id) {
-  tasks = tasks.map((task) =>
-    task.id === id ? { ...task, completed: !task.completed } : task
-  );
+  tasks.forEach((task) => {
+    if (task.id === id) {
+      task.completed = !task.completed;
+    }
+  });
   saveTasks();
   renderTasks();
 }
 
-// 7. Task එක Delete කිරීම
+// 7. Delete a task
 function deleteTask(id) {
   tasks = tasks.filter((task) => task.id !== id);
   saveTasks();
   renderTasks();
 }
 
-// Page එක load වෙද්දි tasks පෙන්නනවා
+// Show saved tasks when page loads
 renderTasks();
