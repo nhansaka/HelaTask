@@ -54,6 +54,8 @@ header p {
 .stat-card span {
   font-size: 12px;
   color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .stat-card h2 {
@@ -76,6 +78,13 @@ header p {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.task-form input:focus,
+.task-form select:focus {
+  border-color: #0f766e;
 }
 
 .form-row {
@@ -84,8 +93,7 @@ header p {
   flex-wrap: wrap;
 }
 
-.form-row select,
-.form-row input {
+.form-row select {
   flex: 1;
   min-width: 120px;
 }
@@ -98,6 +106,7 @@ button#addBtn {
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
+  transition: background-color 0.2s;
 }
 
 button#addBtn:hover {
@@ -112,14 +121,23 @@ button#addBtn:hover {
   gap: 10px;
 }
 
+.empty-state {
+  text-align: center;
+  color: #94a3b8;
+  padding: 20px;
+  font-size: 14px;
+}
+
 .task-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 12px 15px;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
+  transition: opacity 0.2s;
 }
 
 .task-item.completed {
@@ -134,37 +152,80 @@ button#addBtn:hover {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .task-title {
   font-weight: 600;
   font-size: 15px;
+  word-break: break-word;
 }
 
 .task-meta {
   font-size: 12px;
   color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: capitalize;
+}
+
+.priority-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.priority-high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.priority-medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.priority-low {
+  background: #dcfce7;
+  color: #15803d;
 }
 
 .task-actions {
   display: flex;
   gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-done,
+.btn-delete {
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 0.2s;
 }
 
 .btn-done {
   background: #10b981;
-  color: white;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
+}
+
+.btn-done:hover {
+  opacity: 0.9;
+}
+
+.btn-undo {
+  background: #64748b;
 }
 
 .btn-delete {
   background: #ef4444;
-  color: white;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
+}
+
+.btn-delete:hover {
+  opacity: 0.9;
 }
