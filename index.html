@@ -2,50 +2,46 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HelaTask</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
-
 </head>
 
 <body>
     <div class="container">
         <!-- Header -->
-         <header>
+        <header>
             <h1>HelaTask</h1>
             <p class="description">All your tasks in one place.</p>
         </header>
 
-
         <!-- Dashboard -->
         <div class="dashboard">
             <div class="stat-card">
-                <span>pending</span>
+                <span>Pending</span>
                 <h2 id="pendingCount">0</h2>
             </div>
 
             <div class="stat-card">
-                <span>completed</span>
+                <span>Completed</span>
                 <h2 id="completedCount">0</h2>
             </div>
 
             <div class="stat-card">
-                <span>total</span>
+                <span>Total</span>
                 <h2 id="totalCount">0</h2>
-            </div>      
+            </div>
         </div>
 
         <!-- Add Task Section -->
-            <form id="taskForm" class="task-form">
+        <form id="taskForm" class="task-form">
             <input
                 type="text"
                 id="taskInput"
-                placeholder="Enter a new task" required
+                placeholder="Enter a new task..."
+                required
             >
 
             <div class="form-row">
@@ -69,13 +65,10 @@
         </form>
 
         <!-- Task List Section -->
-         <ul id="taskList" class="task-list">
+        <ul id="taskList" class="task-list">
             <!-- Tasks will be dynamically added here -->
         </ul>
     </div>
-
-    <script src="script.js"></script>
-
 </body>
 
 </html>
